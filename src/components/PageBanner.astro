@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy text-white">
+  <!-- Figuras decorativas suaves estilo Gaowa -->
+  <span class="pointer-events-none absolute -left-12 -top-12 size-44 rounded-full bg-cyan/20" aria-hidden="true"></span>
+  <span class="pointer-events-none absolute right-8 top-6 size-24 rounded-full bg-pink/25" aria-hidden="true"></span>
+  <span class="pointer-events-none absolute bottom-10 right-1/4 size-16 rounded-full bg-sun/25" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-7xl px-5 pb-20 pt-16 text-center lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+    {subtitle && <p class="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">{subtitle}</p>}
+  </div>
+
+  <div class="overflow-hidden leading-none text-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block h-7 w-full sm:h-10">
+      <path fill="currentColor" d="M0,24 C240,56 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" />
+    </svg>
+  </div>
+</section>

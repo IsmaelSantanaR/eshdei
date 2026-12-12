@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Icon from '../components/Icon.astro';
+import escuela from '../assets/images/in-Escuela.jpg';
+
+const espacios = [
+  { nombre: 'Tecnología', color: 'bg-cyan text-white' },
+  { nombre: 'Sala de usos múltiples', color: 'bg-pink text-white' },
+  { nombre: 'Comedor', color: 'bg-sun text-navy' },
+];
+---
+
+<Layout
+    title="Instalaciones"
+    description="Instalaciones de Eshdei: espacios seguros con tecnología, sala de usos múltiples y comedor en San Jerónimo Aculco, Magdalena Contreras."
+  >
+  <PageBanner title="Instalaciones" />
+
+  <section class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <div class="reveal overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/15 ring-8 ring-cloud">
+      <Picture
+        src={escuela}
+        alt="Instalaciones"
+        widths={[480, 800, 1200]} quality={78}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
+      />
+    </div>
+
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 rounded-full bg-cyan/15 px-4 py-1.5 text-sm font-extrabold text-navy">
+        <Icon name="star" class="size-4 text-sun" /> Instalaciones Seguras
+      </span>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          espacios.map((e) => (
+            <li class="flex items-center gap-3 rounded-2xl bg-cloud p-4 font-bold text-navy shadow-sm">
+              <span class:list={['grid size-9 shrink-0 place-items-center rounded-xl', e.color]}>
+                <Icon name="arrow" class="size-4" />
+              </span>
+              {e.nombre}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-8 text-[15px] leading-relaxed text-ink">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tem ut labore et dolore magna  aliqua. Ut enim ad minim veniam, quis nostrud exercitation una <br /> ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+    </div>
+  </section>
+</Layout>

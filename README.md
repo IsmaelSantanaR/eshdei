@@ -1,27 +1,43 @@
-# Escuela
+# Eshdei
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.7.1.
+Sitio web de la escuela Eshdei ([eshdei.edu.mx](https://eshdei.edu.mx)), construido con [Astro](https://astro.build) y [Tailwind CSS](https://tailwindcss.com).
 
-## Development server
+Migrado desde Angular 5 a un sitio estático con diseño inspirado en temas tipo kindergarten (Gaowa), conservando textos e imágenes originales donde fue posible.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Requisitos
 
-## Code scaffolding
+- **Node.js 20 LTS o superior** (mínimo: 18.20.8+; Node 18.19 no es compatible con Astro 5).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Comandos
 
-## Build
+```bash
+npm install      # instalar dependencias
+npm run dev      # desarrollo en http://localhost:4321
+npm run build    # compila el sitio en docs/ (GitHub Pages)
+npm run preview  # previsualiza la versión compilada
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+## Publicación (GitHub Pages)
 
-## Running unit tests
+1. El build escribe en `docs/`.
+2. En el repositorio de GitHub: **Settings → Pages → Source: Deploy from a branch** → rama `master`, carpeta `/docs`.
+3. El dominio personalizado está en `public/CNAME` → `eshdei.edu.mx` (se copia a `docs/` al compilar).
+4. Tras cada cambio de contenido: `npm run build`, commit de `docs/` y push a `master`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Estructura
 
-## Running end-to-end tests
+- `src/pages/` — páginas (Inicio, Modelo Educativo, Instalaciones, Club, Egresados, Promociones, Contacto, Blog).
+- `src/data/site.ts` — teléfonos, correo, dirección, redes y SEO.
+- `src/content/blog/` — entradas del blog en Markdown (`draft: true` para ocultarlas).
+- `src/assets/images/` — imágenes del sitio (Astro las optimiza al compilar).
+- `public/` — estáticos (logo, favicon, `CNAME`, `robots.txt`, `.nojekyll`).
+- `docs/` — salida publicada en GitHub Pages.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+## Pendientes
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+- [ ] Sustituir textos placeholder (`Lorem ipsum`, `Info ...`) en Instalaciones y Club por copy real.
+- [ ] Añadir formulario de contacto y/o botón de WhatsApp.
+- [ ] Embebido de Google Maps en la página de Contacto (hoy solo hay enlace).
+- [ ] Confirmar que la promoción de inscripción (`$5,900` / Regular `$6,900`) sigue vigente.
+- [ ] Registrar el sitio en [Google Search Console](https://search.google.com/search-console) (sitemap: `https://eshdei.edu.mx/sitemap-index.xml`) y, si aplica, Analytics.
+- [ ] Asegurar Node 20+ en todos los entornos donde se compile el proyecto.

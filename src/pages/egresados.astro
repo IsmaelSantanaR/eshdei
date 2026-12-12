@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Icon from '../components/Icon.astro';
+import exErandi from '../assets/images/legacy/ex-ErandiC.jpg';
+import exAlumno from '../assets/images/legacy/ex-Alumno.jpg';
+import exEratseni from '../assets/images/legacy/ex-EratseniC.jpg';
+import alumno1 from '../assets/images/client/alumno1.png';
+
+const testimonios = [
+  {
+    nombre: 'Kiara Santana',
+    nivel: 'Maternal',
+    foto: alumno1,
+    color: 'bg-cyan',
+    texto:
+      'Desde Maternal, ESHDEI fue un espacio cálido, alegre y seguro donde di mis primeros pasos en la escuela, rodeada de maestras cariñosas que me motivaron a explorar, compartir y aprender jugando todos los días.',
+  },
+  {
+    nombre: 'Erandi Chávez',
+    nivel: 'Primaria',
+    foto: exErandi,
+    color: 'bg-cyan',
+    texto:
+      'Haber estudiado en ESHDEI me permitió encontrar un segundo hogar, en donde siempre tratan con amor y respeto a todos ayudando a conocer nuestras virtudes y deficiencias para mejorar día con día. Muchas gracias a la Familia que conocí en ESHDEI.',
+  },
+  {
+    nombre: 'Diego López',
+    nivel: 'Primaria',
+    foto: exAlumno,
+    color: 'bg-pink',
+    texto:
+      'El haber estudiado en ESHDEI no lo cambiaría por nada, aprendí valores, ser mejor persona, a convivir con mis compañeros, por supuesto que recomendaría ESHDEI.',
+  },
+  {
+    nombre: 'Eratseni Chávez',
+    nivel: 'Primaria',
+    foto: exEratseni,
+    color: 'bg-sun text-navy',
+    texto:
+      'Para mí ESHDEI fue una escuela que te aceptaba con tus diferencias, te apoyaba en cualquier circunstancia que se te presentara. Hay muchas escuelas, pero ESHDEI es única en todos los aspectos desde su nivel académico hasta su convivencia. Gracias a esta escuela nuestro nivel educativo es alto y podemos entrar en cuanto a Inglés como Español en los más altos rangos de calificación en cualquier sistema educativo.',
+  },
+  {
+    nombre: 'Claudio Maldonado Salvador',
+    nivel: 'Primaria',
+    foto: exAlumno,
+    color: 'bg-brand-green',
+    texto:
+      'Para mí haber estudiado en ESHDEI significó encontrar una familia fuera de casa; personas que te reciben con los brazos abiertos, buscan nutrir lo mejor de ti y te apoyan en cualquier circunstancia. Es un lugar lleno de amor y calidez en el que obtienes un sentido de pertenencia inmarcesible, pues su objetivo es formar personas humanas y nobles que comprenden la importancia de la unión y la empatía. El estudiar en ESHDEI significa ser tú mismo y ser aceptado por ello, aprender a trabajar en equipo y ayudar a quienes lo necesiten; es tratar a los demás con amabilidad no importa sus diferencias o discapacidades; es explorar la diversidad de un aprendizaje personal en el que el estudiante es guiado directamente por sus profesores, compañeros y todo el colegio. Es por ello, y por mucho más que ESHDEI es una comunidad a la que puedes llamar un hogar el resto de tu vida.',
+  },
+]
+---
+
+<Layout
+    title="Egresados"
+    description="Testimonios de egresados de Eshdei: experiencias de alumnos de Maternal y Primaria en la Escuela Humanista de Educación Integral."
+  >
+  <PageBanner title="Egresados" />
+
+  <section class="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+    {
+      testimonios.map((t, i) => (
+        <figure
+          class="reveal flex flex-col rounded-3xl bg-cloud p-8 text-center shadow-lg shadow-navy/8 transition duration-300 hover:-translate-y-1"
+          style={`transition-delay: ${i * 80}ms`}
+        >
+          <div class="mx-auto size-24 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-cyan">
+            <Picture src={t.foto} alt={t.nombre} widths={[96, 192]} sizes="96px" quality={82} class="size-full object-cover" />
+          </div>
+          <span class:list={['mx-auto mt-6 grid size-10 place-items-center rounded-2xl text-white shadow', t.color]}>
+            <Icon name="quote" class="size-5" />
+          </span>
+          <blockquote class="mt-5 flex-1 text-[15px] leading-relaxed text-ink">
+            <p>{t.texto}</p>
+          </blockquote>
+          <figcaption class="mt-6">
+            <strong class="block font-display text-xl font-bold text-navy">{t.nombre}</strong>
+            <span class="text-sm font-bold text-cyan">{t.nivel}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </section>
+</Layout>

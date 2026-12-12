@@ -1,0 +1,399 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+import banner from '../assets/images/banner.jpg';
+import o0 from '../assets/images/legacy/me-transitorio.jpg';
+import o1 from '../assets/images/legacy/me-maternal.jpg';
+import o2 from '../assets/images/legacy/me-preescolar.jpg';
+import o3 from '../assets/images/legacy/me-primaria.jpg';
+import escuela from '../assets/images/in-Escuela.jpg';
+import forma from '../assets/images/offer/offer-shape.png';
+import g1 from '../assets/images/gallary/g1.jpg';
+import g2 from '../assets/images/gallary/g2.jpg';
+import g3 from '../assets/images/gallary/g3.jpg';
+import g4 from '../assets/images/gallary/g4.jpg';
+import g5 from '../assets/images/legacy/cl-taekwondo.jpg';
+import g6 from '../assets/images/legacy/cl-danza.jpg';
+import exErandi from '../assets/images/legacy/ex-ErandiC.jpg';
+import exAlumno from '../assets/images/legacy/ex-Alumno.jpg';
+import exEratseni from '../assets/images/legacy/ex-EratseniC.jpg';
+import alumno1 from '../assets/images/client/alumno1.png';
+
+const niveles = [
+  {
+    titulo: 'Grupo Transitorio',
+    etiqueta: '',
+    imagen: o0,
+    borde: 'border-t-cyan',
+    badge: 'bg-cyan',
+    texto:
+      'Es un grupo especializado en el desarrollo de las habilidades de los niños, donde ellos adquieren el conocimiento partiendo de su nivel académico y capacidad individual, considerando la dificultad que pueden presentar (motriz, intelectual, conductual y de desarrollo) y así lograr niños capaces, autónomos y sobre todo felices.',
+  },
+  {
+    titulo: 'Pre y Maternal',
+    etiqueta: '',
+    imagen: o1,
+    borde: 'border-t-pink',
+    badge: 'bg-pink',
+    texto:
+      'En un ambiente cálido y lúdico complementario y afín al de casa, la maestra acompaña motiva y alienta el deseo de aprender en un ambiente propicio para dar el primer paso al ámbito escolar, en espacios favorables, creativos y seguros, a través de la estimulación e imitación, así los alumnos exploran, socializan y experimentan diversas situaciones  cognoscitivas y sobre todo emocionales, que poco a poco irán vivenciando, enfrentando y descubriendo el Mundo del esperar, expresar, necesitar, pedir, resolver….',
+  },
+  {
+    titulo: 'Preescolar',
+    etiqueta: 'Bilingüe',
+    imagen: o2,
+    borde: 'border-t-sun',
+    badge: 'bg-sun text-navy',
+    texto:
+      'Es una etapa mágica, no sólo por el gran aprendizaje formal en ambientes preparados que lo estimulan e invitan a descubrir y disfrutar, sino principalmente por el arte de socializar, su salón se convierte en un pequeño laboratorio de la vida, que conjuntamente con el adulto (Misses) viven una diversidad y riqueza de experiencias que representan retos en su vida diaria, donde la forma de enseñar es tan importante como el contenido, donde es importante desarrollar habilidades para negociar, conciliar, ceder, compartir, pedir, acceder, aceptar, es decir construir a través de la empatía, tolerancia, solidaridad, respeto. Es una etapa donde el asombro, las sonrisas, frustraciones, esfuerzos, logros, los lleva a incentivar la imaginación maravillándose de la vida.',
+  },
+  {
+    titulo: 'Primaria',
+    etiqueta: 'Bilingüe',
+    imagen: o3,
+    borde: 'border-t-brand-green',
+    badge: 'bg-brand-green',
+    texto:
+      'Es un camino que lleva a los alumnos a consolidar sus capacidades utilizando los aprendizajes clave que contribuyen al crecimiento integral del alumno. Donde se funden espacios de Libertad, donde cada persona dentro del grupo pueda desarrollar plenamente todo su potencial. Donde los maestros propician y facilitan el encuentro, logrando personas independientes que están aprendiendo a regular sus emociones, reflexivas, con pensamientos críticos, capacidad para tomar decisiones y resolver problemas, que comparten aventuras y sueños y que en algunas ocasiones llegan a formar lazos entrañables y duraderos. Y en donde el trabajo entre (alumnos, padres y escuela) en “La Tarea de educar sólo será realmente Humanista en la medida en que procure la integración del individuo a su realidad en la medida que pierde miedo a la libertad, en la medida en que pueda crear en el educando un proceso de recreación de búsqueda, independencia y a la vez de solidaridad P Freire. Donde se fomenta la adaptabilidad y flexibilidad y la tolerancia trabajando en equipo, encontrando soluciones creativas que contribuyan al logro de aprendizajes, bienestar y desarrollo de los alumnos.',
+  },
+];
+
+const talleres = [
+  { titulo: 'Música', imagen: g1, color: 'bg-cyan' },
+  { titulo: 'Computación', imagen: g2, color: 'bg-pink' },
+  { titulo: 'Taller de tareas Inglés', imagen: g4, color: 'bg-sun text-navy' },
+  { titulo: 'EducaciónFísica', imagen: g3, color: 'bg-brand-green' },
+  { titulo: 'Danza Árabe', imagen: g6, color: 'bg-pink' },
+  { titulo: 'Taekwondo', imagen: g5, color: 'bg-cyan' },
+];
+
+const testimonios = [
+  {
+    nombre: 'Kiara Santana',
+    nivel: 'Maternal',
+    foto: alumno1,
+    color: 'bg-cyan',
+    texto:
+      'Desde Maternal, ESHDEI fue un espacio cálido, alegre y seguro donde di mis primeros pasos en la escuela, rodeada de maestras cariñosas que me motivaron a explorar, compartir y aprender jugando todos los días.',
+  },
+  {
+    nombre: 'Erandi Chávez',
+    nivel: 'Primaria',
+    foto: exErandi,
+    color: 'bg-cyan',
+    texto:
+      'Haber estudiado en ESHDEI me permitió encontrar un segundo hogar, en donde siempre tratan con amor y respeto a todos ayudando a conocer nuestras virtudes y deficiencias para mejorar día con día. Muchas gracias a la Familia que conocí en ESHDEI.',
+  },
+  {
+    nombre: 'Diego López',
+    nivel: 'Primaria',
+    foto: exAlumno,
+    color: 'bg-pink',
+    texto:
+      'El haber estudiado en ESHDEI no lo cambiaría por nada, aprendí valores, ser mejor persona, a convivir con mis compañeros, por supuesto que recomendaría ESHDEI.',
+  },
+  {
+    nombre: 'Eratseni Chávez',
+    nivel: 'Primaria',
+    foto: exEratseni,
+    color: 'bg-sun text-navy',
+    texto:
+      'Para mí ESHDEI fue una escuela que te aceptaba con tus diferencias, te apoyaba en cualquier circunstancia que se te presentara. Hay muchas escuelas, pero ESHDEI es única en todos los aspectos desde su nivel académico hasta su convivencia. Gracias a esta escuela nuestro nivel educativo es alto y podemos entrar en cuanto a Inglés como Español en los más altos rangos de calificación en cualquier sistema educativo.',
+  },
+  {
+    nombre: 'Claudio Maldonado Salvador',
+    nivel: 'Primaria',
+    foto: exAlumno,
+    color: 'bg-brand-green',
+    texto:
+      'Para mí haber estudiado en ESHDEI significó encontrar una familia fuera de casa; personas que te reciben con los brazos abiertos, buscan nutrir lo mejor de ti y te apoyan en cualquier circunstancia. Es un lugar lleno de amor y calidez en el que obtienes un sentido de pertenencia inmarcesible, pues su objetivo es formar personas humanas y nobles que comprenden la importancia de la unión y la empatía. El estudiar en ESHDEI significa ser tú mismo y ser aceptado por ello, aprender a trabajar en equipo y ayudar a quienes lo necesiten; es tratar a los demás con amabilidad no importa sus diferencias o discapacidades; es explorar la diversidad de un aprendizaje personal en el que el estudiante es guiado directamente por sus profesores, compañeros y todo el colegio. Es por ello, y por mucho más que ESHDEI es una comunidad a la que puedes llamar un hogar el resto de tu vida.',
+  },
+]
+
+const entradas = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const fecha = (d: Date) => d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title="Inicio" description={site.descripcion}>
+  <!-- Hero centrado estilo Gaowa -->
+  <section id="inicio" class="relative isolate overflow-hidden bg-navy text-white">
+    <Picture
+      src={banner}
+      alt="Eshdei"
+      widths={[640, 960, 1280, 1920]} quality={78}
+      sizes="100vw"
+      loading="eager"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-navy/55" aria-hidden="true"></div>
+
+    <div class="mx-auto flex min-h-[72svh] max-w-5xl flex-col items-center justify-center px-5 pb-28 pt-24 text-center lg:px-8">
+      <h1 class="text-4xl font-bold leading-tight drop-shadow-sm sm:text-5xl lg:text-[3.5rem]">
+        {site.frase}
+      </h1>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/modelo-educativo/"
+          class="inline-flex items-center gap-2 rounded-xl bg-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-cyan/30 transition hover:-translate-y-0.5 hover:bg-pink"
+        >
+          Modelo Educativo
+        </a>
+        <a
+          href="/contacto/"
+          class="inline-flex items-center gap-2 rounded-xl bg-white/15 px-8 py-4 text-base font-bold text-white ring-2 ring-white/60 backdrop-blur-xs transition hover:bg-white hover:text-navy"
+        >
+          Contacto
+        </a>
+      </div>
+    </div>
+
+    <!-- Divisor ondulado inferior -->
+    <div class="absolute inset-x-0 bottom-0 overflow-hidden leading-none text-white" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="block h-10 w-full sm:h-14">
+        <path fill="currentColor" d="M0,28 C240,68 480,0 720,28 C960,56 1200,4 1440,28 L1440,60 L0,60 Z" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Modelo Educativo (tarjetas estilo Gaowa Programs) -->
+  <section id="modelo-educativo" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 scroll-mt-28">
+    <div class="reveal text-center">
+      <h2 class="text-3xl font-bold text-navy sm:text-4xl">Modelo Educativo</h2>
+      <div class="mx-auto mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
+        <span class="h-1.5 w-8 rounded-full bg-cyan"></span>
+        <span class="h-1.5 w-3 rounded-full bg-pink"></span>
+        <span class="h-1.5 w-3 rounded-full bg-sun"></span>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {
+        niveles.map((nivel, i) => (
+          <article
+            class:list={[
+              'reveal group flex flex-col overflow-hidden rounded-3xl border-t-4 bg-white shadow-lg shadow-navy/8 ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl',
+              nivel.borde,
+            ]}
+            style={`transition-delay: ${i * 70}ms`}
+          >
+            <div class="relative overflow-hidden">
+              <Picture
+                src={nivel.imagen}
+                alt={nivel.titulo}
+                widths={[480, 800, 1200]} quality={78}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              {nivel.etiqueta && (
+                <span class:list={['absolute right-4 top-4 rounded-full px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow', nivel.badge]}>
+                  {nivel.etiqueta}
+                </span>
+              )}
+            </div>
+            <div class="flex flex-1 flex-col p-7">
+              <h3 class="text-2xl font-bold text-navy">{nivel.titulo}</h3>
+              <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink">{nivel.texto}</p>
+              <div class="mt-5 flex items-center gap-1 text-sun">
+                <Icon name="star" class="size-4" />
+                <Icon name="star" class="size-4" />
+                <Icon name="star" class="size-4" />
+                <Icon name="star" class="size-4" />
+                <Icon name="star" class="size-4" />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Instalaciones + Promoción inscripción (sobre fondo suave #f2f5f6 estilo Gaowa) -->
+  <section id="instalaciones" class="relative bg-cloud py-20 scroll-mt-28">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:px-8">
+      <div class="reveal lg:col-span-7">
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl">Instalaciones</h2>
+        <div class="mt-3 flex items-center gap-1.5" aria-hidden="true">
+          <span class="h-1.5 w-8 rounded-full bg-cyan"></span>
+          <span class="h-1.5 w-3 rounded-full bg-pink"></span>
+        </div>
+
+        <div class="mt-6 overflow-hidden rounded-3xl shadow-xl shadow-navy/10 ring-4 ring-white">
+          <Picture
+            src={escuela}
+            alt="Instalaciones"
+            widths={[480, 800, 1200]} quality={78}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-navy shadow-sm">
+            <Icon name="star" class="size-4 text-sun" /> Instalaciones Seguras
+          </span>
+          <span class="rounded-full bg-cyan/15 px-4 py-2 text-sm font-bold text-navy">Tecnología</span>
+          <span class="rounded-full bg-pink/15 px-4 py-2 text-sm font-bold text-navy">Sala de usos múltiples</span>
+          <span class="rounded-full bg-sun/30 px-4 py-2 text-sm font-bold text-navy">Comedor</span>
+        </div>
+
+        <p class="mt-5 text-[15px] leading-relaxed text-ink">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tem ut labore et dolore magna  aliqua. Ut enim ad minim veniam, quis nostrud exercitation una ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+
+      <div id="promociones" class="reveal scroll-mt-28 lg:col-span-5">
+        <div class="relative overflow-hidden rounded-[2rem] bg-navy p-9 text-center text-white shadow-2xl shadow-navy/20 sm:p-11">
+          <img src={forma.src} alt="" width="200" height="200" class="pointer-events-none absolute -right-12 -top-12 w-48 opacity-20" aria-hidden="true" />
+          <span class="inline-block rounded-full bg-pink px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
+            Con descuento
+          </span>
+          <h3 class="mt-5 text-3xl font-bold">{'Promoción inscripción'}</h3>
+          <p class="mt-6 font-display text-6xl font-bold text-sun">$5,900</p>
+          <p class="mt-4 text-base text-white/80">
+            Regular <span class="font-bold line-through decoration-pink decoration-2">$6,900</span>
+          </p>
+          <a
+            href="/promociones/"
+            class="mt-8 inline-flex items-center gap-2 rounded-xl bg-cyan px-7 py-3.5 text-sm font-bold text-white transition hover:bg-sun hover:text-navy"
+          >
+            Promoción inscripción <Icon name="arrow" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Club (galería colorida) -->
+  <section id="club" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 scroll-mt-28">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold text-navy sm:text-4xl">Club</h2>
+      <div class="mx-auto mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
+        <span class="h-1.5 w-8 rounded-full bg-cyan"></span>
+        <span class="h-1.5 w-3 rounded-full bg-pink"></span>
+        <span class="h-1.5 w-3 rounded-full bg-sun"></span>
+      </div>
+      <p class="mt-5 text-base leading-relaxed text-ink">
+        Talleres Curriculares (Música, Computación y EducaciónFísica) y Extracurriculares (Taller de tareas Inglés, Danza Árabe, Taekwondo, Robotica y Matemáticas con Lego).
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        talleres.map((t, i) => (
+          <a
+            href="/club/"
+            class="reveal group relative isolate overflow-hidden rounded-3xl shadow-lg shadow-navy/10"
+            style={`transition-delay: ${i * 60}ms`}
+          >
+            <Picture
+              src={t.imagen}
+              alt={t.titulo}
+              widths={[480, 800, 1200]} quality={78}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/50 to-transparent p-6 pt-16">
+              <span class:list={['mb-2 inline-block h-1.5 w-10 rounded-full', t.color]} aria-hidden="true"></span>
+              <h3 class="text-2xl font-bold text-white">{t.titulo}</h3>
+              <p class="mt-1 text-sm text-white/75">Info ...</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Egresados (estilo Gaowa Testimonials) -->
+  <section id="egresados" class="bg-cloud py-20 scroll-mt-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl">Egresados</h2>
+        <div class="mx-auto mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
+          <span class="h-1.5 w-8 rounded-full bg-cyan"></span>
+          <span class="h-1.5 w-3 rounded-full bg-pink"></span>
+          <span class="h-1.5 w-3 rounded-full bg-sun"></span>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          testimonios.map((t, i) => (
+            <figure
+              class="reveal relative flex flex-col rounded-3xl bg-white p-8 shadow-lg shadow-navy/6 transition duration-300 hover:-translate-y-1"
+              style={`transition-delay: ${i * 80}ms`}
+            >
+              <span class:list={['grid size-11 place-items-center rounded-2xl text-white shadow', t.color]}>
+                <Icon name="quote" class="size-5" />
+              </span>
+              <blockquote class="mt-5 flex-1 text-[15px] leading-relaxed text-ink">
+                <p>{t.texto}</p>
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-4 border-t border-cloud pt-5">
+                <div class="size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-cyan">
+                  <Picture src={t.foto} alt={t.nombre} widths={[56, 112]} sizes="56px" quality={82} class="size-full object-cover" />
+                </div>
+                <div>
+                  <strong class="block font-display text-lg font-bold text-navy">{t.nombre}</strong>
+                  <span class="text-sm font-semibold text-cyan">{t.nivel}</span>
+                </div>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog (estilo Gaowa News & Articles) -->
+  {
+    entradas.length > 0 && (
+      <section id="blog" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 scroll-mt-28">
+        <div class="reveal text-center">
+          <h2 class="text-3xl font-bold text-navy sm:text-4xl">Blog</h2>
+          <div class="mx-auto mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
+            <span class="h-1.5 w-8 rounded-full bg-cyan"></span>
+            <span class="h-1.5 w-3 rounded-full bg-pink"></span>
+            <span class="h-1.5 w-3 rounded-full bg-sun"></span>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {entradas.map((e) => (
+            <a
+              href={`/blog/${e.id}/`}
+              class="reveal group flex flex-col overflow-hidden rounded-3xl border-t-4 border-t-cyan bg-white shadow-lg shadow-navy/8 ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:ring-cyan"
+            >
+              {e.data.imagen && (
+                <div class="overflow-hidden">
+                  <Picture
+                    src={e.data.imagen}
+                    alt={e.data.title}
+                    widths={[480, 800, 1200]} quality={78}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-7">
+                <time datetime={e.data.pubDate.toISOString()} class="inline-block w-fit rounded-full bg-cyan/15 px-3.5 py-1 text-xs font-extrabold text-navy">
+                  {fecha(e.data.pubDate)}
+                </time>
+                <h3 class="mt-4 text-2xl font-bold text-navy transition group-hover:text-cyan">{e.data.title}</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink">{e.data.description}</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-pink">
+                  Leer más <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>

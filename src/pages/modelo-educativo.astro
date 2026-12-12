@@ -1,0 +1,99 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Icon from '../components/Icon.astro';
+import o0 from '../assets/images/legacy/me-transitorio.jpg';
+import o1 from '../assets/images/legacy/me-maternal.jpg';
+import o2 from '../assets/images/legacy/me-preescolar.jpg';
+import o3 from '../assets/images/legacy/me-primaria.jpg';
+
+const niveles = [
+  {
+    titulo: 'Grupo Transitorio',
+    etiqueta: '',
+    imagen: o0,
+    borde: 'border-l-cyan',
+    badge: 'bg-cyan text-white',
+    texto:
+      'Es un grupo especializado en el desarrollo de las habilidades de los niños, donde ellos adquieren el conocimiento partiendo de su nivel académico y capacidad individual, considerando la dificultad que pueden presentar (motriz, intelectual, conductual y de desarrollo) y así lograr niños capaces, autónomos y sobre todo felices.',
+  },
+  {
+    titulo: 'Pre y Maternal',
+    etiqueta: '',
+    imagen: o1,
+    borde: 'border-l-pink',
+    badge: 'bg-pink text-white',
+    texto:
+      'En un ambiente cálido y lúdico complementario y afín al de casa, la maestra acompaña motiva y alienta el deseo de aprender en un ambiente propicio para dar el primer paso al ámbito escolar, en espacios favorables, creativos y seguros, a través de la estimulación e imitación, así los alumnos exploran, socializan y experimentan diversas situaciones  cognoscitivas y sobre todo emocionales, que poco a poco irán vivenciando, enfrentando y descubriendo el Mundo del esperar, expresar, necesitar, pedir, resolver….',
+  },
+  {
+    titulo: 'Preescolar',
+    etiqueta: 'Bilingüe',
+    imagen: o2,
+    borde: 'border-l-sun',
+    badge: 'bg-sun text-navy',
+    texto:
+      'Es una etapa mágica, no sólo por el gran aprendizaje formal en ambientes preparados que lo estimulan e invitan a descubrir y disfrutar, sino principalmente por el arte de socializar, su salón se convierte en un pequeño laboratorio de la vida, que conjuntamente con el adulto (Misses) viven una diversidad y riqueza de experiencias que representan retos en su vida diaria, donde la forma de enseñar es tan importante como el contenido, donde es importante desarrollar habilidades para negociar, conciliar, ceder, compartir, pedir, acceder, aceptar, es decir construir a través de la empatía, tolerancia, solidaridad, respeto. Es una etapa donde el asombro, las sonrisas, frustraciones, esfuerzos, logros, los lleva a incentivar la imaginación maravillándose de la vida.',
+  },
+  {
+    titulo: 'Primaria',
+    etiqueta: 'Bilingüe',
+    imagen: o3,
+    borde: 'border-l-brand-green',
+    badge: 'bg-brand-green text-white',
+    texto:
+      'Es un camino que lleva a los alumnos a consolidar sus capacidades utilizando los aprendizajes clave que contribuyen al crecimiento integral del alumno. Donde se funden espacios de Libertad, donde cada persona dentro del grupo pueda desarrollar plenamente todo su potencial. Donde los maestros propician y facilitan el encuentro, logrando personas independientes que están aprendiendo a regular sus emociones, reflexivas, con pensamientos críticos, capacidad para tomar decisiones y resolver problemas, que comparten aventuras y sueños y que en algunas ocasiones llegan a formar lazos entrañables y duraderos. Y en donde el trabajo entre (alumnos, padres y escuela) en “La Tarea de educar sólo será realmente Humanista en la medida en que procure la integración del individuo a su realidad en la medida que pierde miedo a la libertad, en la medida en que pueda crear en el educando un proceso de recreación de búsqueda, independencia y a la vez de solidaridad P Freire. Donde se fomenta la adaptabilidad y flexibilidad y la tolerancia trabajando en equipo, encontrando soluciones creativas que contribuyan al logro de aprendizajes, bienestar y desarrollo de los alumnos.',
+  },
+];
+---
+
+<Layout
+    title="Modelo Educativo"
+    description="Modelo educativo de Eshdei: Grupo Transitorio, Pre y Maternal, Preescolar y Primaria bilingües en Magdalena Contreras, CDMX."
+  >
+  <PageBanner title="Modelo Educativo" />
+
+  <section class="mx-auto max-w-7xl space-y-16 px-5 py-20 lg:px-8">
+    {
+      niveles.map((nivel, i) => (
+        <article
+          class:list={[
+            'reveal grid items-center gap-10 rounded-[2rem] border-l-8 bg-cloud/70 p-6 shadow-md shadow-navy/5 sm:p-10 lg:grid-cols-2 lg:gap-14',
+            nivel.borde,
+            i % 2 === 1 && 'lg:[&>div:first-child]:order-2',
+          ]}
+        >
+          <div class="overflow-hidden rounded-3xl shadow-lg shadow-navy/10 ring-4 ring-white">
+            <Picture
+              src={nivel.imagen}
+              alt={nivel.titulo}
+              widths={[480, 800, 1200]} quality={78}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
+            />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="text-3xl font-bold text-navy sm:text-4xl">{nivel.titulo}</h2>
+              {nivel.etiqueta && (
+                <span class:list={['rounded-full px-4 py-1 text-xs font-extrabold uppercase tracking-wider', nivel.badge]}>
+                  {nivel.etiqueta}
+                </span>
+              )}
+            </div>
+            <p class="mt-5 text-[15px] leading-relaxed text-ink">{nivel.texto}</p>
+            <div class="mt-6 flex items-center gap-1 text-sun">
+              <Icon name="star" class="size-4" />
+              <Icon name="star" class="size-4" />
+              <Icon name="star" class="size-4" />
+              <Icon name="star" class="size-4" />
+              <Icon name="star" class="size-4" />
+              <span class="ml-2 text-sm text-ink/50">...</span>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</Layout>

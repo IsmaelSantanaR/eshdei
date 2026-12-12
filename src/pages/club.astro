@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import g1 from '../assets/images/gallary/g1.jpg';
+import g2 from '../assets/images/gallary/g2.jpg';
+import g3 from '../assets/images/gallary/g3.jpg';
+import g4 from '../assets/images/gallary/g4.jpg';
+import g5 from '../assets/images/legacy/cl-taekwondo.jpg';
+import g6 from '../assets/images/legacy/cl-danza.jpg';
+
+const talleres = [
+  { titulo: 'Música', imagen: g1, span: 'md:col-span-3', barra: 'bg-cyan' },
+  { titulo: 'Computación', imagen: g2, span: 'md:col-span-3', barra: 'bg-pink' },
+  { titulo: 'Taller de tareas Inglés', imagen: g4, span: 'md:col-span-2', barra: 'bg-sun' },
+  { titulo: 'EducaciónFísica', imagen: g3, span: 'md:col-span-4', barra: 'bg-brand-green' },
+  { titulo: 'Danza Árabe', imagen: g6, span: 'md:col-span-3', barra: 'bg-pink' },
+  { titulo: 'Taekwondo', imagen: g5, span: 'md:col-span-3', barra: 'bg-cyan' },
+];
+---
+
+<Layout
+    title="Club"
+    description="Club Eshdei: talleres curriculares y extracurriculares de Música, Computación, Educación Física, Inglés, Danza Árabe, Taekwondo, Robótica y Matemáticas con Lego."
+  >
+  <PageBanner
+    title="Club"
+    subtitle="Talleres Curriculares (Música, Computación y EducaciónFísica) y Extracurriculares (Taller de tareas Inglés, Danza Árabe, Taekwondo, Robotica y Matemáticas con Lego)."
+  />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-6">
+      {
+        talleres.map((t) => (
+          <div class:list={['reveal group relative isolate overflow-hidden rounded-3xl shadow-lg shadow-navy/10', t.span]}>
+            <Picture
+              src={t.imagen}
+              alt={t.titulo}
+              widths={[480, 800, 1200]} quality={78}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              class="aspect-[4/3] size-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/50 to-transparent p-6 pt-20">
+              <span class:list={['mb-2 inline-block h-1.5 w-10 rounded-full', t.barra]} aria-hidden="true"></span>
+              <h2 class="text-xl font-bold text-white sm:text-2xl">{t.titulo}</h2>
+              <p class="mt-1 text-sm text-white/75">Info ...</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

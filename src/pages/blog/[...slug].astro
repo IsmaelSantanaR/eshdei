@@ -1,0 +1,74 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('blog', ({ data }) => !data.draft);
+  return entradas.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+import { site } from '../../data/site';
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fecha = entry.data.pubDate.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+const canonical = new URL(`/blog/${entry.id}/`, site.url).href;
+const articleImage = entry.data.imagen
+  ? new URL(entry.data.imagen.src, site.url).href
+  : new URL(site.ogImage, site.url).href;
+
+const schemaArticle = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: articleImage,
+  datePublished: entry.data.pubDate.toISOString(),
+  author: { '@type': 'Organization', name: entry.data.autor },
+  publisher: {
+    '@type': 'School',
+    name: site.nombreCompleto,
+    logo: { '@type': 'ImageObject', url: new URL('/assets/logo/eshdei.svg', site.url).href },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  inLanguage: 'es-MX',
+};
+---
+
+<Layout
+  title={entry.data.title}
+  description={entry.data.description}
+  type="article"
+  pubDate={entry.data.pubDate}
+  image={entry.data.imagen ? entry.data.imagen.src : undefined}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaArticle)} />
+  <PageBanner title={entry.data.title} subtitle={`${fecha} · ${entry.data.autor}`} />
+
+  <article class="mx-auto max-w-3xl px-5 py-16 lg:px-8" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-bold text-cyan hover:text-pink">
+      <Icon name="arrow" class="size-4 rotate-180" /> Blog
+    </a>
+
+    {
+      entry.data.imagen && (
+        <div class="mt-8 overflow-hidden rounded-3xl shadow-xl shadow-navy/10 ring-4 ring-cloud">
+          <Picture
+            src={entry.data.imagen}
+            alt={entry.data.title}
+            widths={[480, 800, 1200]} quality={78}
+            sizes="(min-width: 768px) 768px, 100vw"
+            class="w-full object-cover"
+          />
+        </div>
+      )
+    }
+
+    <div class="mt-8 space-y-5 text-lg leading-relaxed text-ink">
+      <Content />
+    </div>
+  </article>
+</Layout>

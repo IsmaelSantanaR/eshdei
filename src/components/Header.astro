@@ -1,0 +1,202 @@
+---
+import { navegacion, site } from '../data/site';
+import Icon from './Icon.astro';
+
+const { pathname } = Astro.url;
+const enInicio = pathname === '/' || pathname === '';
+const isActive = (href: string) => (href === '/' ? enInicio : pathname.startsWith(href));
+const sectionId = (href: string) => (href === '/' ? 'inicio' : href.replace(/^\/|\/$/g, ''));
+---
+
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <!-- Barra superior azul marino estilo Gaowa -->
+  <div class="bg-navy text-xs text-white/90 sm:text-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-2.5 lg:px-8">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 transition hover:text-cyan">
+          <Icon name="mail" class="size-4 text-cyan" />
+          <span>{site.email}</span>
+        </a>
+        <a href={`tel:${site.telefonos[0].tel}`} class="inline-flex items-center gap-2 transition hover:text-cyan">
+          <Icon name="phone" class="size-4 text-cyan" />
+          <span>{site.telefonos[0].texto}</span>
+        </a>
+      </div>
+      <div class="hidden items-center gap-2 sm:flex">
+        <a href={site.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="grid size-7 place-items-center rounded-full bg-white/10 text-white transition hover:bg-cyan">
+          <Icon name="facebook" class="size-3.5" label="Facebook" />
+        </a>
+        <a href={site.redes.youtube} target="_blank" rel="noopener" aria-label="YouTube" class="grid size-7 place-items-center rounded-full bg-white/10 text-white transition hover:bg-pink">
+          <Icon name="youtube" class="size-3.5" label="YouTube" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación principal blanca -->
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8" aria-label="Principal">
+    <a href="/" class="flex shrink-0 items-center" aria-label="Eshdei, ir al inicio">
+      <img src="/assets/logo/eshdei_0.svg" alt="Eshdei" width="136" height="54" class="h-11 w-auto sm:h-12" />
+    </a>
+
+    <ul id="menu-desktop" class="hidden items-center gap-1 xl:flex" data-scroll-spy={enInicio ? 'true' : undefined}>
+      {
+        navegacion.map((item) => (
+          <li>
+            <a
+              href={enInicio ? `#${sectionId(item.href)}` : item.href}
+              data-section={sectionId(item.href)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'nav-link rounded-xl px-3.5 py-2 text-[15px] font-bold transition',
+                isActive(item.href)
+                  ? 'is-active bg-cyan text-white shadow-sm shadow-cyan/30'
+                  : 'text-navy hover:bg-cloud hover:text-cyan',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="inline-flex size-11 items-center justify-center rounded-xl bg-cloud text-navy transition hover:bg-cyan hover:text-white xl:hidden"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      aria-label="Abrir menú"
+    >
+      <span data-icon="open"><Icon name="menu" class="size-6" /></span>
+      <span data-icon="close" class="hidden"><Icon name="close" class="size-6" /></span>
+    </button>
+  </nav>
+
+  <div id="menu-mobile" class="hidden border-t border-navy/10 bg-white xl:hidden">
+    <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
+      {
+        navegacion.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'block rounded-xl px-4 py-3 text-base font-bold transition',
+                isActive(item.href)
+                  ? 'bg-cyan text-white'
+                  : 'text-navy hover:bg-cloud hover:text-cyan',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const panel = document.getElementById('menu-mobile');
+
+  toggle?.addEventListener('click', () => {
+    const abierto = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!abierto));
+    toggle.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
+    panel?.classList.toggle('hidden', abierto);
+    toggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', !abierto);
+    toggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', abierto);
+  });
+
+  // Scroll-spy del menú de escritorio (solo en index y fuera del modo hamburguesa)
+  const desktopMenu = document.getElementById('menu-desktop');
+  if (desktopMenu?.dataset.scrollSpy === 'true') {
+    const links = Array.from(desktopMenu.querySelectorAll<HTMLAnchorElement>('a.nav-link[data-section]'));
+    const desktopQuery = window.matchMedia('(min-width: 1280px)'); // breakpoint xl de Tailwind
+
+    const activeClasses = ['is-active', 'bg-cyan', 'text-white', 'shadow-sm', 'shadow-cyan/30'];
+    const inactiveClasses = ['text-navy', 'hover:bg-cloud', 'hover:text-cyan'];
+
+    const setActive = (sectionId: string) => {
+      links.forEach((link) => {
+        const activo = link.dataset.section === sectionId;
+        link.classList.toggle('is-active', activo);
+        activeClasses.forEach((c) => link.classList.toggle(c, activo));
+        inactiveClasses.forEach((c) => link.classList.toggle(c, !activo));
+        if (activo) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const sections = links
+      .map((link) => document.getElementById(link.dataset.section || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    let observer: IntersectionObserver | null = null;
+
+    const startSpy = () => {
+      if (!desktopQuery.matches || observer || sections.length === 0) return;
+
+      const visible = new Map<string, number>();
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const id = entry.target.id;
+            if (entry.isIntersecting) visible.set(id, entry.intersectionRatio);
+            else visible.delete(id);
+          });
+
+          if (visible.size === 0) return;
+
+          // Elige la sección más visible en el viewport
+          let bestId = 'inicio';
+          let bestRatio = -1;
+          visible.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          });
+          setActive(bestId);
+        },
+        {
+          // Compensa el header sticky y prioriza el tercio superior/central
+          rootMargin: '-20% 0px -55% 0px',
+          threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+        },
+      );
+
+      sections.forEach((section) => observer?.observe(section));
+    };
+
+    const stopSpy = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const syncMode = () => {
+      if (desktopQuery.matches) startSpy();
+      else {
+        stopSpy();
+        // En hamburguesa no forzamos el highlight por scroll
+        setActive(window.location.hash.replace('#', '') || 'inicio');
+      }
+    };
+
+    desktopQuery.addEventListener('change', syncMode);
+    syncMode();
+
+    // Clic en anclas: actualiza de inmediato el selector
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!desktopQuery.matches) return;
+        const id = link.dataset.section;
+        if (id) setActive(id);
+      });
+    });
+  }
+</script>

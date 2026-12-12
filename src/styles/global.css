@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Averia Sans Libre", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta estilo Gaowa armonizada con el logo de Eshdei */
+  --color-navy: #1e2c67;
+  --color-navy-dark: #15204d;
+  --color-cyan: #25bdd8;
+  --color-cyan-dark: #1ba4bd;
+  --color-pink: #ff4986;
+  --color-sun: #f9c32f;
+  --color-brand-green: #009045;
+  --color-brand-green-dark: #006b33;
+  --color-cloud: #f2f5f6;
+  --color-ink: #3d4760;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
