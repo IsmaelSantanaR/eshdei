@@ -1,5 +1,5 @@
 ---
-import { navegacion, site } from '../data/site';
+import { navegacion, site, withBase } from '../data/site';
 import Icon from './Icon.astro';
 
 const anio = new Date().getFullYear();
@@ -17,7 +17,7 @@ const anio = new Date().getFullYear();
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <div class="inline-block rounded-2xl bg-white px-4 py-2.5 shadow-md">
-          <img src="/assets/logo/eshdei_0.svg" alt="Eshdei" width="140" height="56" class="h-11 w-auto" />
+          <img src={withBase('/assets/logo/eshdei_0.svg')} alt="Eshdei" width="140" height="56" class="h-11 w-auto" />
         </div>
         <p class="mt-5 text-sm leading-relaxed text-white/75">{site.frase}</p>
         <ul class="mt-6 flex items-center gap-3">
@@ -67,7 +67,7 @@ const anio = new Date().getFullYear();
           {
             navegacion.map((item) => (
               <li>
-                <a href={item.href} class="transition hover:text-cyan">{item.label}</a>
+                <a href={withBase(item.href)} class="transition hover:text-cyan">{item.label}</a>
               </li>
             ))
           }

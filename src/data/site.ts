@@ -1,4 +1,24 @@
 // Datos generales del sitio (SEO, contacto y redes).
+// Publicado en GitHub Pages: https://ismaelsantanar.github.io/eshdei/
+
+/** Prefijo de base de Astro (p. ej. `/eshdei/` en GitHub Pages). */
+export function withBase(path = '/') {
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  if (!path || path === '/') return base;
+  if (path.startsWith('#') || path.startsWith('http://') || path.startsWith('https://') || path.startsWith('mailto:') || path.startsWith('tel:')) {
+    return path;
+  }
+  return `${base}${path.replace(/^\//, '')}`;
+}
+
+/** URL absoluta respetando el `base` del proyecto. */
+export function absoluteUrl(path = '/') {
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalized = path.startsWith(base) ? path : withBase(path);
+  return new URL(normalized, 'https://ismaelsantanar.github.io').href;
+}
 
 export const site = {
   nombre: 'Eshdei',
@@ -15,7 +35,7 @@ export const site = {
     'escuela humanista',
     'educación integral',
   ],
-  url: 'https://eshdei.edu.mx',
+  url: 'https://ismaelsantanar.github.io/eshdei',
   locale: 'es_MX',
   frase: 'La normalidad es un camino pavimentado: Es cómodo para caminar, pero no crecen flores en él.',
   direccion: 'Emiliano Zapata No 63, Col. San Jerónimo Aculco, Magdalena Contreras',

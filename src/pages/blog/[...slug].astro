@@ -10,15 +10,13 @@ export async function getStaticPaths() {
   return entradas.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-import { site } from '../../data/site';
+import { absoluteUrl, site, withBase } from '../../data/site';
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const fecha = entry.data.pubDate.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
-const canonical = new URL(`/blog/${entry.id}/`, site.url).href;
-const articleImage = entry.data.imagen
-  ? new URL(entry.data.imagen.src, site.url).href
-  : new URL(site.ogImage, site.url).href;
+const canonical = absoluteUrl(`/blog/${entry.id}/`);
+const articleImage = entry.data.imagen ? absoluteUrl(entry.data.imagen.src) : absoluteUrl(site.ogImage);
 
 const schemaArticle = {
   '@context': 'https://schema.org',
@@ -31,7 +29,7 @@ const schemaArticle = {
   publisher: {
     '@type': 'School',
     name: site.nombreCompleto,
-    logo: { '@type': 'ImageObject', url: new URL('/assets/logo/eshdei.svg', site.url).href },
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/assets/logo/eshdei.svg') },
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   inLanguage: 'es-MX',
@@ -49,7 +47,7 @@ const schemaArticle = {
   <PageBanner title={entry.data.title} subtitle={`${fecha} · ${entry.data.autor}`} />
 
   <article class="mx-auto max-w-3xl px-5 py-16 lg:px-8" itemscope itemtype="https://schema.org/BlogPosting">
-    <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-bold text-cyan hover:text-pink">
+    <a href={withBase('/blog/')} class="inline-flex items-center gap-2 text-sm font-bold text-cyan hover:text-pink">
       <Icon name="arrow" class="size-4 rotate-180" /> Blog
     </a>
 

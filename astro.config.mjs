@@ -5,14 +5,14 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://eshdei.edu.mx',
-  // Se publica en docs/ para GitHub Pages (ver CNAME en public/)
+  // Sitio de proyecto en GitHub Pages (sin CNAME / dominio personalizado)
+  site: 'https://ismaelsantanar.github.io',
+  base: '/eshdei',
   outDir: './docs',
   build: {
     format: 'directory',
   },
   image: {
-    // Evita que Sharp descarte fotos grandes (banner 4608px, etc.)
     service: {
       entrypoint: 'astro/assets/services/sharp',
       config: {

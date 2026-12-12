@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eshdei.edu.mx/sitemap-index.xml
+Sitemap: https://ismaelsantanar.github.io/eshdei/sitemap-index.xml
